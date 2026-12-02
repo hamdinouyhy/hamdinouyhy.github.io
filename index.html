@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamdinou El Keihel | Cybersecurity &amp; Network Engineering</title>
+  <meta name="description" content="Personal portfolio of Hamdinou El Keihel — Cybersecurity & Network Student building Zero-Trust SOC, Wazuh SIEM, Suricata/Zeek NSM, and Python SOAR automation." />
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #0e1623;
+      --surface-2: #142033;
+      --border: #21324a;
+      --text: #e7eef7;
+      --muted: #94a6be;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top left, #10243a 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 18, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.4px; color: var(--text); }
+    .brand span { color: var(--emerald); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 68px 0 46px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.84rem; color: var(--emerald);
+      border: 1px solid rgba(16,185,129,0.35); background: rgba(16,185,129,0.08);
+      padding: 5px 12px; border-radius: 6px; margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    h1 { font-size: clamp(2.1rem, 4.2vw, 3.1rem); line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.08rem; color: var(--muted); max-width: 760px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 0.93rem;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    .btn-primary { background: var(--emerald); color: #04130d; border-color: var(--emerald); }
+    .btn:hover { filter: brightness(1.1); text-decoration: none; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin: 12px 0 48px;
+    }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .stat-v { font-size: 1.35rem; font-weight: 700; color: var(--cyan); }
+    .stat-l { font-size: 0.87rem; color: var(--muted); margin-top: 4px; }
+    section { padding: 38px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.5rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 22px; font-size: 0.96rem; }
+    .featured {
+      background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(56,189,248,0.05));
+      border: 1px solid var(--border); border-radius: 10px; padding: 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; align-items: center; margin-bottom: 20px;
+    }
+    .featured img { width: 100%; border-radius: 6px; border: 1px solid var(--border); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card:hover { border-color: var(--cyan); }
+    .card-kicker { font-size: 0.78rem; color: var(--emerald); text-transform: uppercase; letter-spacing: 0.06em; }
+    .card-title { font-size: 1.08rem; font-weight: 700; margin-top: 4px; }
+    .card-text { font-size: 0.91rem; color: var(--muted); }
+    .skills-list { list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 0.92rem; }
+    .skills-list strong { color: var(--text); }
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0; margin-top: 28px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">hamdinou<span>.elkeihel</span></div>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top:none;">
+      <div class="tag mono"><span class="dot"></span> OPEN TO REMOTE INTERNSHIPS &amp; JUNIOR SOC / IT ROLES</div>
+      <h1>Hamdinou El Keihel</h1>
+      <p class="lead">
+        Cybersecurity &amp; Network Engineering Student based in Nouakchott, Mauritania (GMT+0), fluent in
+        <strong>Arabic, French, and English</strong>. I design hands-on Zero-Trust networks, SIEM/NSM telemetry pipelines,
+        and lightweight Python defense automation.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/ElKeihelNet/">Explore ElKeihelNet SOC Lab</a>
+        <a class="btn" href="https://github.com/hamdinouyhy" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn" href="https://www.linkedin.com/in/hamdinou-el-keihel-b7955b3b0/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-v mono">AR / FR / EN</div>
+        <div class="stat-l">Trilingual communication for EMEA, Africa &amp; remote teams</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v mono">GMT+0 (UTC)</div>
+        <div class="stat-l">Full overlap with European &amp; African business hours</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v mono">7 / 7 Live Rules</div>
+        <div class="stat-l">Purple-Team verified behavioral detectors &amp; pfSense SOAR</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v mono">BTS Telecom</div>
+        <div class="stat-l">Hands-on telecom internship at Chinguitel + CCNA lab track</div>
+      </div>
+    </div>
+
+    <section id="projects">
+      <h2>Featured Engineering &amp; Security Labs</h2>
+      <p class="sub">Practical labs built, tested with live traffic, and documented publicly on GitHub.</p>
+
+      <div class="featured">
+        <div>
+          <div class="card-kicker mono">Flagship Project &bull; Blue Team &amp; SOAR</div>
+          <h3 style="font-size:1.45rem; margin:6px 0 10px;">ElKeihelNet &mdash; Zero-Trust SOC &amp; Autonomous SOAR</h3>
+          <p class="card-text" style="margin-bottom:16px;">
+            An end-to-end 6-VLAN Zero-Trust enterprise lab in GNS3 featuring pfSense firewalling, inline TAP-SPAN passive
+            sniffing into Suricata &amp; Zeek, Wazuh SIEM correlation, 5 Tier-1/Tier-2 IR Playbooks, and a pure-Python
+            behavioral AI-SOC engine (~14&ndash;28 MB RAM) that auto-quarantines high-risk hosts via pfSense URL tables.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/ElKeihelNet/">Live SOC Showcase</a>
+            <a class="btn" href="https://github.com/hamdinouyhy/ElKeihelNet" target="_blank" rel="noopener">Repository &amp; Playbooks</a>
+          </div>
+        </div>
+        <div>
+          <a href="/ElKeihelNet/">
+            <img src="https://raw.githubusercontent.com/hamdinouyhy/ElKeihelNet/main/screenshots/gns3-topology.png" alt="ElKeihelNet GNS3 Zero-Trust Topology" />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="card-kicker mono">Routing &amp; Switching</div>
+            <div class="card-title">CCNA Preparation Lab Journal</div>
+            <p class="card-text" style="margin-top:8px;">
+              Daily hands-on Cisco networking labs covering VLANs, trunking, subnetting, routing, and enterprise fundamentals.
+            </p>
+          </div>
+          <a href="https://github.com/hamdinouyhy/Network-CCNA-preparation" target="_blank" rel="noopener">View Labs on GitHub &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-kicker mono">SOC Operations</div>
+            <div class="card-title">Incident Response Playbooks</div>
+            <p class="card-text" style="margin-top:8px;">
+              Standardized runbooks mapping AI-DNS, C2 Beaconing, Recon, Exfiltration, and SOAR Quarantine to MITRE ATT&amp;CK.
+            </p>
+          </div>
+          <a href="https://github.com/hamdinouyhy/ElKeihelNet/tree/main/docs/playbooks" target="_blank" rel="noopener">Read Playbooks &rarr;</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-kicker mono">Credentials</div>
+            <div class="card-title">Certifications &amp; Digital Badges</div>
+            <p class="card-text" style="margin-top:8px;">
+              Public archive of completed cybersecurity, networking, and Linux training credentials.
+            </p>
+          </div>
+          <a href="https://github.com/hamdinouyhy/certificates" target="_blank" rel="noopener">View Certificates &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Training &amp; Education</h2>
+      <p class="sub">Combining academic telecom foundations with practical security engineering.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="card-kicker mono">Telecom Internship &bull; Nouakchott</div>
+            <div class="card-title">Chinguitel &mdash; BTS Network Intern</div>
+            <p class="card-text" style="margin-top:8px;">
+              Completed practical BTS field training in telecom and enterprise network operations, diagnostics, and infrastructure support.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-kicker mono">Self-Directed Homelab</div>
+            <div class="card-title">Purple-Team &amp; Detection Engineering</div>
+            <p class="card-text" style="margin-top:8px;">
+              Validated 7 behavioral threat rules with live DNS tunneling, NXDOMAIN bursts, C2 beaconing, port scanning, and exfiltration traffic.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Core Technical Stack</h2>
+      <p class="sub">Hands-on tools used daily in lab operations and troubleshooting.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">Networking &amp; Perimeter</div>
+          <ul class="skills-list">
+            <li><strong>Firewalls:</strong> pfSense Zero-Trust &amp; URL Table SOAR</li>
+            <li><strong>Switching:</strong> 802.1Q Trunking, 6-VLAN Segmentation</li>
+            <li><strong>Protocols:</strong> TCP/IP, DNS, DHCP, SSH, HTTP/TLS, TAP-SPAN</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">SOC, NSM &amp; SIEM</div>
+          <ul class="skills-list">
+            <li><strong>SIEM:</strong> Wazuh Manager, OpenSearch Indexer, Custom XML Rules</li>
+            <li><strong>NSM / IDS:</strong> Suricata Rules &amp; Zeek Structured Logs</li>
+            <li><strong>Frameworks:</strong> MITRE ATT&amp;CK, Tier-1/Tier-2 IR Playbooks</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Systems &amp; Automation</div>
+          <ul class="skills-list">
+            <li><strong>OS &amp; Containers:</strong> Ubuntu Linux, Docker Compose, systemd</li>
+            <li><strong>Code &amp; CI:</strong> Python 3, Bash, GitHub Actions CI, Git</li>
+            <li><strong>Ops Tooling:</strong> GNS3, VMware, Termius Pro, Notion</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Get in Touch</h2>
+      <p class="sub">Available for remote internships, practical security/IT training programs, and junior technical support or freelance Linux/networking projects.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="mailto:hamdinouyhy@gmail.com">Email Me</a>
+        <a class="btn" href="https://www.linkedin.com/in/hamdinou-el-keihel-b7955b3b0/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn" href="https://github.com/hamdinouyhy" target="_blank" rel="noopener">Follow on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>&copy; 2026 Hamdinou El Keihel &bull; Nouakchott, Mauritania</div>
+    <div class="mono">elkeihel.me</div>
+  </footer>
+</body>
+</html>
