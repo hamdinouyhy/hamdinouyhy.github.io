@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamdinou El Keihel â€” Cybersecurity &amp; Network Engineering</title>
+  <title>Hamdinou El Keihel &mdash; Cybersecurity &amp; Network Engineering</title>
   <meta name="description" content="Trilingual (Arabic, French, English) Cybersecurity & Network Engineering portfolio by Hamdinou El Keihel." />
-  <meta property="og:title" content="Hamdinou El Keihel â€” Cybersecurity & Network Engineering" />
+  <meta property="og:title" content="Hamdinou El Keihel &mdash; Cybersecurity & Network Engineering" />
   <meta property="og:description" content="Building secure networks, clear monitoring systems, and helpful automation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,7 +74,6 @@
     .display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -162,7 +161,6 @@
     }
     .icon-toggle:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -190,7 +188,6 @@
     .btn-primary:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); border-color: transparent; }
     .btn-sm { padding: 8px 14px; font-size: 0.84rem; border-radius: 9px; }
 
-    /* Hero */
     .hero { padding: 44px 0 42px; }
     .hero-grid {
       display: grid;
@@ -210,12 +207,7 @@
       font-weight: 600;
       margin-bottom: 16px;
     }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
     .hero h1 {
       font-size: clamp(2rem, 3.5vw, 2.9rem);
       line-height: 1.14;
@@ -230,7 +222,6 @@
     }
     .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
-    /* Welcoming Profile Card */
     .profile-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -283,15 +274,10 @@
       background: var(--border);
       border-top: 1px solid var(--border);
     }
-    .stat-box {
-      background: var(--surface-soft);
-      padding: 12px 10px;
-      text-align: center;
-    }
+    .stat-box { background: var(--surface-soft); padding: 12px 10px; text-align: center; }
     .stat-num { display: block; font-size: 1.05rem; font-weight: 800; color: var(--primary); }
     .stat-lbl { display: block; font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
 
-    /* Sections */
     section.block { padding: 52px 0; border-top: 1px solid var(--border); }
     .sec-head { margin-bottom: 26px; }
     .sec-tag {
@@ -306,7 +292,6 @@
     .sec-title { font-size: 1.7rem; font-weight: 800; margin-bottom: 6px; }
     .sec-sub { font-size: 0.98rem; color: var(--text-muted); max-width: 62ch; }
 
-    /* Flagship Card */
     .flagship {
       background: var(--surface);
       border: 1px solid var(--border-accent);
@@ -346,7 +331,6 @@
     .hl-item strong { display: block; font-size: 0.88rem; color: var(--text); }
     .hl-item span { color: var(--text-muted); font-size: 0.84rem; }
 
-    /* Clean Diagram Viewer */
     .diagram-card {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -381,16 +365,10 @@
       display: grid;
       place-items: center;
     }
-    .diagram-body img {
-      width: 100%;
-      max-height: 300px;
-      object-fit: contain;
-      border-radius: 6px;
-    }
+    .diagram-body img { width: 100%; max-height: 300px; object-fit: contain; border-radius: 6px; }
     html[data-theme="dark"] .diagram-body { background: #0d1524; }
     html[data-theme="dark"] .diagram-body img { filter: invert(0.91) hue-rotate(180deg) contrast(1.05); }
 
-    /* 3-col Grid */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
     .card {
       background: var(--surface);
@@ -426,7 +404,6 @@
     }
     .card-link:hover { text-decoration: underline; }
 
-    /* Experience */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .exp-card {
       background: var(--surface);
@@ -442,13 +419,11 @@
     .exp-card h4 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
     .exp-card p { font-size: 0.92rem; color: var(--text-muted); }
 
-    /* Skills */
     .skill-row { margin-bottom: 12px; }
     .skill-row:last-child { margin-bottom: 0; }
     .skill-row strong { display: block; font-size: 0.84rem; color: var(--text); margin-bottom: 2px; }
     .skill-row span { font-size: 0.88rem; color: var(--text-muted); }
 
-    /* Contact */
     .contact-card {
       background: linear-gradient(135deg, var(--primary-soft), var(--emerald-soft));
       border: 1px solid var(--border-accent);
@@ -473,7 +448,6 @@
     }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
-    /* Lightbox Modal */
     .modal {
       position: fixed;
       inset: 0;
@@ -549,7 +523,7 @@
             <span class="status-dot"></span>
             <span data-i18n="hero_badge">Open to Remote Internships, IT Support &amp; Junior SOC Roles</span>
           </div>
-          <h1 class="display" data-i18n="hero_title">Hi, I'm Hamdinou â€” I build secure networks and smart monitoring systems.</h1>
+          <h1 class="display" data-i18n="hero_title">Hi, I'm Hamdinou &mdash; I build secure networks and smart monitoring systems.</h1>
           <p class="lead" data-i18n="hero_lead">
             I'm a Cybersecurity &amp; Network Engineering student in Nouakchott (GMT+0), fluent in Arabic, French, and English. I enjoy turning complex network and security challenges into clean, reliable, and well-documented solutions.
           </p>
@@ -574,11 +548,11 @@
           <div class="profile-list">
             <div class="p-row">
               <span class="p-key" data-i18n="p_k1">Location &amp; Hours</span>
-              <span class="p-val" data-i18n="p_v1">Nouakchott Â· GMT+0 (EU/Africa)</span>
+              <span class="p-val" data-i18n="p_v1">Nouakchott &middot; GMT+0 (EU/Africa)</span>
             </div>
             <div class="p-row">
               <span class="p-key" data-i18n="p_k2">Languages</span>
-              <span class="p-val" data-i18n="p_v2">Arabic Â· French Â· English</span>
+              <span class="p-val" data-i18n="p_v2">Arabic &middot; French &middot; English</span>
             </div>
             <div class="p-row">
               <span class="p-key" data-i18n="p_k3">Internship</span>
@@ -617,8 +591,8 @@
 
         <article class="flagship">
           <div>
-            <span class="sec-tag" data-i18n="flag_tag">Main Project Â· Network Defense</span>
-            <h3 class="display" data-i18n="flag_title">ElKeihelNet â€” Smart Company Network &amp; Auto-Defense Lab</h3>
+            <span class="sec-tag" data-i18n="flag_tag">Main Project &middot; Network Defense</span>
+            <h3 class="display" data-i18n="flag_title">ElKeihelNet &mdash; Smart Company Network &amp; Auto-Defense Lab</h3>
             <p data-i18n="flag_desc">
               A complete model of a secure company network built in GNS3. Each department stays separated across 6 protected zones, network traffic is monitored continuously, and suspicious devices are blocked automatically before threats can spread.
             </p>
@@ -703,8 +677,8 @@
 
         <div class="grid-2">
           <div class="exp-card">
-            <div class="exp-meta" data-i18n="e1_k">Telecom Internship Â· Nouakchott</div>
-            <h4 class="display" data-i18n="e1_t">Chinguitel â€” Network Engineering Intern</h4>
+            <div class="exp-meta" data-i18n="e1_k">Telecom Internship &middot; Nouakchott</div>
+            <h4 class="display" data-i18n="e1_t">Chinguitel &mdash; Network Engineering Intern</h4>
             <p data-i18n="e1_d">Completed practical BTS field training supporting enterprise and telecom network operations, checking infrastructure health, and assisting with daily troubleshooting.</p>
           </div>
 
@@ -728,7 +702,7 @@
         <div class="grid-3">
           <div class="card">
             <div>
-              <span class="card-badge" data-i18n="s1_b">01 Â· Networks</span>
+              <span class="card-badge" data-i18n="s1_b">01 &middot; Networks</span>
               <h4 class="display" data-i18n="s1_t">Networking &amp; Firewalls</h4>
               <div class="skill-row"><strong data-i18n="s1_r1_k">Firewall Protection</strong><span>pfSense, Access Rules, Auto-Blocking</span></div>
               <div class="skill-row"><strong data-i18n="s1_r2_k">Network Design</strong><span data-i18n="s1_r2_v">6-VLAN Segmentation, 802.1Q Trunking</span></div>
@@ -738,7 +712,7 @@
 
           <div class="card">
             <div>
-              <span class="card-badge" data-i18n="s2_b">02 Â· Security</span>
+              <span class="card-badge" data-i18n="s2_b">02 &middot; Security</span>
               <h4 class="display" data-i18n="s2_t">Monitoring &amp; Alerts</h4>
               <div class="skill-row"><strong data-i18n="s2_r1_k">Security Dashboards</strong><span>Wazuh SIEM, OpenSearch</span></div>
               <div class="skill-row"><strong data-i18n="s2_r2_k">Traffic Inspection</strong><span>Suricata &amp; Zeek Network Sensors</span></div>
@@ -748,7 +722,7 @@
 
           <div class="card">
             <div>
-              <span class="card-badge" data-i18n="s3_b">03 Â· Systems</span>
+              <span class="card-badge" data-i18n="s3_b">03 &middot; Systems</span>
               <h4 class="display" data-i18n="s3_t">Linux &amp; Automation</h4>
               <div class="skill-row"><strong data-i18n="s3_r1_k">Servers &amp; Containers</strong><span>Ubuntu Linux, Docker Compose, systemd</span></div>
               <div class="skill-row"><strong data-i18n="s3_r2_k">Coding &amp; Version Control</strong><span>Python 3, Bash, Git &amp; GitHub</span></div>
@@ -764,7 +738,7 @@
         <div class="contact-card">
           <div>
             <h3 class="display" data-i18n="ct_title">Let's Work Together</h3>
-            <p data-i18n="ct_desc">Looking for a motivated, trilingual intern or junior teammate in GMT+0? Feel free to copy my email or connect on LinkedIn â€” I reply quickly in English, French, or Arabic.</p>
+            <p data-i18n="ct_desc">Looking for a motivated, trilingual intern or junior teammate in GMT+0? Feel free to copy my email or connect on LinkedIn &mdash; I reply quickly in English, French, or Arabic.</p>
           </div>
           <div class="contact-actions">
             <button type="button" class="btn btn-primary copy-email-btn" data-email="hamdinouyhy@gmail.com">
@@ -807,17 +781,17 @@
           nav_contact: "Contact",
           nav_cta: "Live Lab",
           hero_badge: "Open to Remote Internships, IT Support & Junior SOC Roles",
-          hero_title: "Hi, I'm Hamdinou â€” I build secure networks and smart monitoring systems.",
+          hero_title: "Hi, I'm Hamdinou \u2014 I build secure networks and smart monitoring systems.",
           hero_lead: "I'm a Cybersecurity & Network Engineering student in Nouakchott (GMT+0), fluent in Arabic, French, and English. I enjoy turning complex network and security challenges into clean, reliable, and well-documented solutions.",
-          cta_lab: "View My Main Lab â†’",
+          cta_lab: "View My Main Lab \u2192",
           cta_copy: "Copy Email",
           cta_copy_full: "Copy hamdinouyhy@gmail.com",
           copied: "Copied!",
           card_role: "Cybersecurity & Network Student",
           p_k1: "Location & Hours",
-          p_v1: "Nouakchott Â· GMT+0 (EU/Africa)",
+          p_v1: "Nouakchott \u00b7 GMT+0 (EU/Africa)",
           p_k2: "Languages",
-          p_v2: "Arabic Â· French Â· English",
+          p_v2: "Arabic \u00b7 French \u00b7 English",
           p_k3: "Internship",
           p_k4: "Main Focus",
           p_v4: "Network Defense & IT Support",
@@ -827,8 +801,8 @@
           proj_tag: "Featured Work",
           proj_title: "Projects & Practical Labs",
           proj_sub: "Real environments I built from scratch, tested carefully, and documented step by step.",
-          flag_tag: "Main Project Â· Network Defense",
-          flag_title: "ElKeihelNet â€” Smart Company Network & Auto-Defense Lab",
+          flag_tag: "Main Project \u00b7 Network Defense",
+          flag_title: "ElKeihelNet \u2014 Smart Company Network & Auto-Defense Lab",
           flag_desc: "A complete model of a secure company network built in GNS3. Each department stays separated across 6 protected zones, network traffic is monitored continuously, and suspicious devices are blocked automatically before threats can spread.",
           h1_t: "Automatic Threat Blocking",
           h1_d: "Spots unusual outbound data transfers and blocks risky IPs automatically via pfSense.",
@@ -843,20 +817,20 @@
           c1_b: "Networking",
           c1_t: "CCNA Lab Journal",
           c1_d: "Step-by-step Cisco practice labs covering VLAN setup, inter-VLAN routing, OSPF, firewall rules, and IP subnetting.",
-          c1_a: "View Labs â†’",
+          c1_a: "View Labs \u2192",
           c2_b: "Security Guides",
           c2_t: "Incident Response Playbooks",
           c2_d: "6 practical checklists explaining how to spot, verify, and contain common network attacks step by step.",
-          c2_a: "Read Guides â†’",
+          c2_a: "Read Guides \u2192",
           c3_b: "Achievements",
           c3_t: "Certificates & Badges",
           c3_d: "Public collection of completed training certificates in cybersecurity fundamentals, networking, and Linux.",
-          c3_a: "See Certificates â†’",
+          c3_a: "See Certificates \u2192",
           exp_tag: "Background",
           exp_title: "Experience & Training",
           exp_sub: "Combining real telecom field experience with dedicated home-lab practice.",
-          e1_k: "Telecom Internship Â· Nouakchott",
-          e1_t: "Chinguitel â€” Network Engineering Intern",
+          e1_k: "Telecom Internship \u00b7 Nouakchott",
+          e1_t: "Chinguitel \u2014 Network Engineering Intern",
           e1_d: "Completed practical BTS field training supporting enterprise and telecom network operations, checking infrastructure health, and assisting with daily troubleshooting.",
           e2_k: "Hands-On Lab Practice",
           e2_t: "Security Monitoring & Automation",
@@ -864,110 +838,110 @@
           sk_tag: "What I Work With",
           sk_title: "Tools & Core Skills",
           sk_sub: "Technologies I use comfortably in day-to-day networking, Linux, and security work.",
-          s1_b: "01 Â· Networks",
+          s1_b: "01 \u00b7 Networks",
           s1_t: "Networking & Firewalls",
           s1_r1_k: "Firewall Protection",
           s1_r2_k: "Network Design",
           s1_r2_v: "6-VLAN Segmentation, 802.1Q Trunking",
           s1_r3_k: "Core Protocols",
-          s2_b: "02 Â· Security",
+          s2_b: "02 \u00b7 Security",
           s2_t: "Monitoring & Alerts",
           s2_r1_k: "Security Dashboards",
           s2_r2_k: "Traffic Inspection",
           s2_r3_k: "Incident Response",
           s2_r3_v: "Step-by-Step Playbooks & MITRE ATT&CK",
-          s3_b: "03 Â· Systems",
+          s3_b: "03 \u00b7 Systems",
           s3_t: "Linux & Automation",
           s3_r1_k: "Servers & Containers",
           s3_r2_k: "Coding & Version Control",
           s3_r3_k: "Daily Workspace",
           ct_title: "Let's Work Together",
-          ct_desc: "Looking for a motivated, trilingual intern or junior teammate in GMT+0? Feel free to copy my email or connect on LinkedIn â€” I reply quickly in English, French, or Arabic.",
+          ct_desc: "Looking for a motivated, trilingual intern or junior teammate in GMT+0? Feel free to copy my email or connect on LinkedIn \u2014 I reply quickly in English, French, or Arabic.",
           ct_mail: "Send Email"
         },
         fr: {
           nav_projects: "Projets",
           nav_experience: "Parcours",
-          nav_skills: "CompÃ©tences",
+          nav_skills: "Comp\u00e9tences",
           nav_contact: "Contact",
           nav_cta: "Voir le Lab",
           hero_badge: "Disponible pour Stages Remote, Support IT & SOC Junior",
-          hero_title: "Bonjour, je suis Hamdinou â€” je conÃ§ois des rÃ©seaux sÃ»rs et bien surveillÃ©s.",
-          hero_lead: "Ã‰tudiant en CybersÃ©curitÃ© & RÃ©seaux Ã  Nouakchott (GMT+0), je parle couramment arabe, franÃ§ais et anglais. J'aime transformer des dÃ©fis techniques en solutions simples, fiables et bien documentÃ©es.",
-          cta_lab: "Voir mon Projet Principal â†’",
+          hero_title: "Bonjour, je suis Hamdinou \u2014 je con\u00e7ois des r\u00e9seaux s\u00fbrs et bien surveill\u00e9s.",
+          hero_lead: "\u00c9tudiant en Cybers\u00e9curit\u00e9 & R\u00e9seaux \u00e0 Nouakchott (GMT+0), je parle couramment arabe, fran\u00e7ais et anglais. J'aime transformer des d\u00e9fis techniques en solutions simples, fiables et bien document\u00e9es.",
+          cta_lab: "Voir mon Projet Principal \u2192",
           cta_copy: "Copier l'email",
           cta_copy_full: "Copier hamdinouyhy@gmail.com",
-          copied: "CopiÃ© !",
-          card_role: "Ã‰tudiant CybersÃ©curitÃ© & RÃ©seaux",
+          copied: "Copi\u00e9 !",
+          card_role: "\u00c9tudiant Cybers\u00e9curit\u00e9 & R\u00e9seaux",
           p_k1: "Localisation & Horaires",
-          p_v1: "Nouakchott Â· GMT+0 (Europe/Afrique)",
+          p_v1: "Nouakchott \u00b7 GMT+0 (Europe/Afrique)",
           p_k2: "Langues",
-          p_v2: "Arabe Â· FranÃ§ais Â· Anglais",
+          p_v2: "Arabe \u00b7 Fran\u00e7ais \u00b7 Anglais",
           p_k3: "Stage",
-          p_k4: "SpÃ©cialitÃ©",
-          p_v4: "DÃ©fense RÃ©seau & Support IT",
-          st_1: "Zones RÃ©seau",
-          st_2: "DÃ©tecteurs Auto",
+          p_k4: "Sp\u00e9cialit\u00e9",
+          p_v4: "D\u00e9fense R\u00e9seau & Support IT",
+          st_1: "Zones R\u00e9seau",
+          st_2: "D\u00e9tecteurs Auto",
           st_3: "Langues",
-          proj_tag: "RÃ©alisations",
+          proj_tag: "R\u00e9alisations",
           proj_title: "Projets & Travaux Pratiques",
-          proj_sub: "Des environnements rÃ©els construits de zÃ©ro, testÃ©s et documentÃ©s Ã©tape par Ã©tape.",
-          flag_tag: "Projet Principal Â· SÃ©curitÃ© RÃ©seau",
-          flag_title: "ElKeihelNet â€” RÃ©seau d'Entreprise SÃ©curisÃ© & DÃ©fense Auto",
-          flag_desc: "Un modÃ¨le complet de rÃ©seau d'entreprise sÃ©curisÃ© sous GNS3. Chaque service est isolÃ© dans 6 zones protÃ©gÃ©es, le trafic est analysÃ© en continu et les appareils suspects sont bloquÃ©s automatiquement.",
+          proj_sub: "Des environnements r\u00e9els construits de z\u00e9ro, test\u00e9s et document\u00e9s \u00e9tape par \u00e9tape.",
+          flag_tag: "Projet Principal \u00b7 S\u00e9curit\u00e9 R\u00e9seau",
+          flag_title: "ElKeihelNet \u2014 R\u00e9seau d'Entreprise S\u00e9curis\u00e9 & D\u00e9fense Auto",
+          flag_desc: "Un mod\u00e8le complet de r\u00e9seau d'entreprise s\u00e9curis\u00e9 sous GNS3. Chaque service est isol\u00e9 dans 6 zones prot\u00e9g\u00e9es, le trafic est analys\u00e9 en continu et les appareils suspects sont bloqu\u00e9s automatiquement.",
           h1_t: "Blocage Automatique des Menaces",
-          h1_d: "RepÃ¨re les transferts de donnÃ©es anormaux et bloque les adresses risquÃ©es via pfSense.",
-          h2_t: "TestÃ© sur 7 ScÃ©narios RÃ©els",
-          h2_d: "ValidÃ© avec de vrais tests rÃ©seau incluant scans de ports, tunneling DNS et trafic suspect.",
-          h3_t: "Documentation Claire pour l'Ã‰quipe",
-          h3_d: "Comprend 6 guides simples pour aider chaque analyste Ã  rÃ©agir rapidement face aux alertes.",
-          flag_btn1: "Ouvrir la DÃ©mo Live",
+          h1_d: "Rep\u00e8re les transferts de donn\u00e9es anormaux et bloque les adresses risqu\u00e9es via pfSense.",
+          h2_t: "Test\u00e9 sur 7 Sc\u00e9narios R\u00e9els",
+          h2_d: "Valid\u00e9 avec de vrais tests r\u00e9seau incluant scans de ports, tunneling DNS et trafic suspect.",
+          h3_t: "Documentation Claire pour l'\u00c9quipe",
+          h3_d: "Comprend 6 guides simples pour aider chaque analyste \u00e0 r\u00e9agir rapidement face aux alertes.",
+          flag_btn1: "Ouvrir la D\u00e9mo Live",
           flag_btn2: "Voir sur GitHub",
-          diag_lbl: "SchÃ©ma du RÃ©seau (6 Zones + Surveillance)",
+          diag_lbl: "Sch\u00e9ma du R\u00e9seau (6 Zones + Surveillance)",
           btn_zoom: "Agrandir",
-          c1_b: "RÃ©seaux",
+          c1_b: "R\u00e9seaux",
           c1_t: "Cahier de Labs CCNA",
-          c1_d: "Travaux pratiques Cisco Ã©tape par Ã©tape : VLAN, routage inter-VLAN, OSPF, rÃ¨gles pare-feu et adressage IP.",
-          c1_a: "Voir les labs â†’",
-          c2_b: "Guides SÃ©curitÃ©",
-          c2_t: "Playbooks de RÃ©ponse aux Incidents",
-          c2_d: "6 fiches pratiques expliquant comment repÃ©rer, vÃ©rifier et stopper les attaques rÃ©seau courantes.",
-          c2_a: "Lire les guides â†’",
+          c1_d: "Travaux pratiques Cisco \u00e9tape par \u00e9tape : VLAN, routage inter-VLAN, OSPF, r\u00e8gles pare-feu et adressage IP.",
+          c1_a: "Voir les labs \u2192",
+          c2_b: "Guides S\u00e9curit\u00e9",
+          c2_t: "Playbooks de R\u00e9ponse aux Incidents",
+          c2_d: "6 fiches pratiques expliquant comment rep\u00e9rer, v\u00e9rifier et stopper les attaques r\u00e9seau courantes.",
+          c2_a: "Lire les guides \u2192",
           c3_b: "Certifications",
           c3_t: "Certificats & Badges",
-          c3_d: "Collection publique des certificats obtenus en cybersÃ©curitÃ©, rÃ©seaux et administration Linux.",
-          c3_a: "Voir les certificats â†’",
+          c3_d: "Collection publique des certificats obtenus en cybers\u00e9curit\u00e9, r\u00e9seaux et administration Linux.",
+          c3_a: "Voir les certificats \u2192",
           exp_tag: "Parcours",
-          exp_title: "ExpÃ©rience & Formation",
-          exp_sub: "Alliance entre expÃ©rience terrain en tÃ©lÃ©coms et pratique quotidienne en laboratoire.",
-          e1_k: "Stage TÃ©lÃ©com Â· Nouakchott",
-          e1_t: "Chinguitel â€” Stagiaire IngÃ©nierie RÃ©seaux",
-          e1_d: "Stage pratique BTS en exploitation rÃ©seau : vÃ©rification d'infrastructure, support technique quotidien et diagnostic d'incidents.",
+          exp_title: "Exp\u00e9rience & Formation",
+          exp_sub: "Alliance entre exp\u00e9rience terrain en t\u00e9l\u00e9coms et pratique quotidienne en laboratoire.",
+          e1_k: "Stage T\u00e9l\u00e9com \u00b7 Nouakchott",
+          e1_t: "Chinguitel \u2014 Stagiaire Ing\u00e9nierie R\u00e9seaux",
+          e1_d: "Stage pratique BTS en exploitation r\u00e9seau : v\u00e9rification d'infrastructure, support technique quotidien et diagnostic d'incidents.",
           e2_k: "Pratique en Laboratoire",
-          e2_t: "Surveillance SÃ©curitÃ© & Automatisation",
-          e2_d: "CrÃ©ation complÃ¨te d'un environnement de surveillance avec tableaux de bord et scripts Python lÃ©gers pour bloquer les menaces automatiquement.",
-          sk_tag: "BoÃ®te Ã  Outils",
-          sk_title: "CompÃ©tences & Outils",
-          sk_sub: "Technologies utilisÃ©es au quotidien pour le rÃ©seau, Linux et la cybersÃ©curitÃ©.",
-          s1_b: "01 Â· RÃ©seaux",
-          s1_t: "RÃ©seaux & Pare-feu",
+          e2_t: "Surveillance S\u00e9curit\u00e9 & Automatisation",
+          e2_d: "Cr\u00e9ation compl\u00e8te d'un environnement de surveillance avec tableaux de bord et scripts Python l\u00e9gers pour bloquer les menaces automatiquement.",
+          sk_tag: "Bo\u00eete \u00e0 Outils",
+          sk_title: "Comp\u00e9tences & Outils",
+          sk_sub: "Technologies utilis\u00e9es au quotidien pour le r\u00e9seau, Linux et la cybers\u00e9curit\u00e9.",
+          s1_b: "01 \u00b7 R\u00e9seaux",
+          s1_t: "R\u00e9seaux & Pare-feu",
           s1_r1_k: "Protection Pare-feu",
-          s1_r2_k: "Architecture RÃ©seau",
+          s1_r2_k: "Architecture R\u00e9seau",
           s1_r2_v: "Segmentation 6 VLAN, Trunking 802.1Q",
-          s1_r3_k: "Protocoles ClÃ©s",
-          s2_b: "02 Â· SÃ©curitÃ©",
+          s1_r3_k: "Protocoles Cl\u00e9s",
+          s2_b: "02 \u00b7 S\u00e9curit\u00e9",
           s2_t: "Surveillance & Alertes",
           s2_r1_k: "Tableaux de Bord",
           s2_r2_k: "Analyse de Trafic",
-          s2_r3_k: "RÃ©ponse Ã  Incident",
+          s2_r3_k: "R\u00e9ponse \u00e0 Incident",
           s2_r3_v: "Guides Pratiques & MITRE ATT&CK",
-          s3_b: "03 Â· SystÃ¨mes",
+          s3_b: "03 \u00b7 Syst\u00e8mes",
           s3_t: "Linux & Automatisation",
           s3_r1_k: "Serveurs & Conteneurs",
           s3_r2_k: "Code & Versioning",
           s3_r3_k: "Outils Quotidiens",
           ct_title: "Travaillons Ensemble",
-          ct_desc: "Vous cherchez un stagiaire motivÃ© et trilingue sur le fuseau GMT+0 ? Copiez mon email ou contactez-moi sur LinkedIn â€” je rÃ©ponds vite en franÃ§ais, anglais ou arabe.",
+          ct_desc: "Vous cherchez un stagiaire motiv\u00e9 et trilingue sur le fuseau GMT+0 ? Copiez mon email ou contactez-moi sur LinkedIn \u2014 je r\u00e9ponds vite en fran\u00e7ais, anglais ou arabe.",
           ct_mail: "Envoyer un Email"
         }
       };
@@ -992,7 +966,6 @@
       });
       applyLang(currentLang);
 
-      // Theme toggle (defaults to Bright Light)
       const themeBtn = document.getElementById("themeToggle");
       const themeIcon = document.getElementById("themeIcon");
       function setTheme(theme) {
@@ -1005,7 +978,6 @@
         setTheme(next);
       });
 
-      // Copy email
       document.querySelectorAll(".copy-email-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const email = btn.dataset.email;
@@ -1017,7 +989,6 @@
         });
       });
 
-      // Modal
       const modal = document.getElementById("imgModal");
       document.getElementById("diagramTrigger").addEventListener("click", function () { modal.classList.add("open"); });
       document.getElementById("zoomBtn").addEventListener("click", function () { modal.classList.add("open"); });
