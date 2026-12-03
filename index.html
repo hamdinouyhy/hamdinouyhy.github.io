@@ -1,30 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hamdinou El Keihel — Cybersecurity &amp; Network Engineering</title>
-  <meta name="description" content="Trilingual (AR/FR/EN) Cybersecurity & Network Engineering portfolio: ElKeihelNet Zero-Trust 6-VLAN SOC, Suricata/Zeek/Wazuh telemetry, and Python SOAR." />
+  <meta name="description" content="Trilingual (Arabic, French, English) Cybersecurity & Network Engineering portfolio by Hamdinou El Keihel." />
   <meta property="og:title" content="Hamdinou El Keihel — Cybersecurity & Network Engineering" />
-  <meta property="og:description" content="Zero-Trust 6-VLAN SOC, Suricata & Zeek NSM, Wazuh SIEM, and autonomous pfSense SOAR." />
+  <meta property="og:description" content="Building secure networks, clear monitoring systems, and helpful automation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070a0f;
-      --surface: #0c111a;
-      --surface-2: #111826;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(16, 185, 129, 0.34);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
+      --bg: #f8fafc;
+      --bg-grad-1: rgba(37, 99, 235, 0.08);
+      --bg-grad-2: rgba(16, 185, 129, 0.08);
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-accent: rgba(37, 99, 235, 0.28);
+      --text: #0f172a;
+      --text-muted: #475569;
       --text-dim: #64748b;
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.12);
-      --cyan: #38bdf8;
-      --radius: 14px;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.04);
+      --nav-bg: rgba(248, 250, 252, 0.86);
+      --radius: 16px;
       --max: 1140px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #080d16;
+      --bg-grad-1: rgba(37, 99, 235, 0.14);
+      --bg-grad-2: rgba(16, 185, 129, 0.1);
+      --surface: #0f172a;
+      --surface-soft: #162033;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(59, 130, 246, 0.35);
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.3);
+      --nav-bg: rgba(8, 13, 22, 0.85);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,30 +60,31 @@
     body {
       font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(900px 420px at 78% -10%, rgba(16, 185, 129, 0.08), transparent 65%),
-        radial-gradient(700px 380px at 12% 4%, rgba(56, 189, 248, 0.05), transparent 60%),
+        radial-gradient(880px 420px at 85% -8%, var(--bg-grad-1), transparent 65%),
+        radial-gradient(760px 380px at 10% 0%, var(--bg-grad-2), transparent 60%),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     a { color: inherit; text-decoration: none; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    .display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.025em; }
+    .display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -0.02em; }
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-    /* Header */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(7, 10, 15, 0.82);
+      background: var(--nav-bg);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      height: 60px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,61 +94,73 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 0.96rem;
+      font-weight: 800;
+      font-size: 1rem;
       white-space: nowrap;
     }
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.14));
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      color: #ffffff;
       display: grid;
       place-items: center;
-      color: var(--accent);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
-    .brand span { color: var(--accent); }
+    .brand span { color: var(--primary); }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 0.88rem;
+      gap: 26px;
+      font-size: 0.92rem;
+      font-weight: 500;
       color: var(--text-muted);
     }
-    .nav-links a { transition: color 0.15s ease; }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a:hover { color: var(--primary); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .lang-toggle {
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .seg-control {
       display: inline-flex;
       border: 1px solid var(--border);
       background: var(--surface);
-      border-radius: 8px;
-      padding: 2px;
+      border-radius: 10px;
+      padding: 3px;
+      box-shadow: var(--shadow-sm);
     }
-    .lang-btn {
+    .seg-btn {
       border: 0;
       background: transparent;
-      color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      padding: 4px 8px;
-      border-radius: 6px;
+      color: var(--text-dim);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.76rem;
+      padding: 5px 9px;
+      border-radius: 7px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .lang-btn.active {
-      background: var(--surface-2);
-      color: var(--text);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    .seg-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
     }
+    .icon-toggle {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .icon-toggle:hover { border-color: var(--primary); color: var(--primary); }
 
     /* Buttons */
     .btn {
@@ -127,348 +168,318 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 11px 18px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
       white-space: nowrap;
     }
-    .btn:hover { border-color: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #04130d;
+      background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
     }
-    .btn-primary:hover { background: #34d399; border-color: #34d399; }
-    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-primary:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); border-color: transparent; }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; border-radius: 9px; }
 
     /* Hero */
-    .hero { padding: 48px 0 42px; }
+    .hero { padding: 44px 0 42px; }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: 1.2fr 0.95fr;
       gap: 32px;
       align-items: center;
     }
-    .kicker {
-      display: flex;
+    .status-badge {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
-    .kicker-dot {
-      width: 6px;
-      height: 6px;
+    .status-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      background: var(--emerald);
     }
     .hero h1 {
-      font-size: clamp(2rem, 3.6vw, 2.95rem);
-      line-height: 1.12;
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      line-height: 1.14;
       font-weight: 800;
       margin-bottom: 16px;
     }
     .hero p.lead {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
-      max-width: 56ch;
+      max-width: 55ch;
       margin-bottom: 24px;
     }
-    .hero p.lead strong { color: var(--text); font-weight: 600; }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
-    /* Right Hero Operator Dossier */
-    .dossier {
-      background: linear-gradient(180deg, rgba(17, 24, 38, 0.9), rgba(12, 17, 26, 0.95));
+    /* Welcoming Profile Card */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .profile-top {
+      padding: 18px 20px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--emerald-soft));
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .profile-top h2 { font-size: 1.05rem; font-weight: 700; }
+    .profile-top p { font-size: 0.83rem; color: var(--text-muted); }
+
+    .profile-list { padding: 14px 20px; }
+    .p-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .p-row:last-child { border-bottom: 0; }
+    .p-key { color: var(--text-dim); font-weight: 500; }
+    .p-val { font-weight: 600; text-align: right; color: var(--text); }
+    .p-val.green { color: var(--emerald); }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+    }
+    .stat-box {
+      background: var(--surface-soft);
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-num { display: block; font-size: 1.05rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { display: block; font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
+
+    /* Sections */
+    section.block { padding: 52px 0; border-top: 1px solid var(--border); }
+    .sec-head { margin-bottom: 26px; }
+    .sec-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .sec-title { font-size: 1.7rem; font-weight: 800; margin-bottom: 6px; }
+    .sec-sub { font-size: 0.98rem; color: var(--text-muted); max-width: 62ch; }
+
+    /* Flagship Card */
+    .flagship {
+      background: var(--surface);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.05fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .flagship h3 { font-size: 1.45rem; font-weight: 800; margin: 6px 0 10px; }
+    .flagship p { font-size: 0.96rem; color: var(--text-muted); margin-bottom: 18px; }
+    .highlights { display: grid; gap: 10px; margin-bottom: 22px; }
+    .hl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 0.88rem;
+    }
+    .hl-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.76rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .hl-item strong { display: block; font-size: 0.88rem; color: var(--text); }
+    .hl-item span { color: var(--text-muted); font-size: 0.84rem; }
+
+    /* Clean Diagram Viewer */
+    .diagram-card {
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
     }
-    .dossier-head {
+    .diagram-top {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: space-between;
-      padding: 11px 16px;
-      background: rgba(255, 255, 255, 0.025);
+      padding: 10px 14px;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      font-size: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: var(--text-muted);
     }
-    .dots { display: flex; gap: 6px; }
-    .dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.16); }
-    .dots span:first-child { background: rgba(16, 185, 129, 0.75); }
-    .dossier-body { padding: 14px 16px; }
-    .spec-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 8px 0;
-      border-bottom: 1px dashed rgba(255,255,255,0.06);
-      font-size: 0.82rem;
-    }
-    .spec-row:last-child { border-bottom: 0; }
-    .spec-key { color: var(--text-dim); }
-    .spec-val { color: var(--text); text-align: right; font-weight: 500; }
-    .spec-val.ok { color: var(--accent); }
-    .dossier-metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--border);
-      background: rgba(7, 10, 15, 0.55);
-    }
-    .m-cell {
-      padding: 12px 10px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-    }
-    .m-cell:last-child { border-right: 0; }
-    .m-num { font-size: 0.95rem; font-weight: 700; color: var(--cyan); display: block; }
-    .m-lbl { font-size: 0.68rem; color: var(--text-dim); display: block; margin-top: 2px; }
-
-    /* Sections */
-    section.block { padding: 48px 0; border-top: 1px solid var(--border); }
-    .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .sec-kicker { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-    .sec-title { font-size: 1.55rem; font-weight: 700; }
-    .sec-sub { font-size: 0.94rem; color: var(--text-muted); margin-top: 4px; }
-
-    /* Flagship Showcase */
-    .flagship {
-      background: linear-gradient(155deg, rgba(16, 185, 129, 0.06), rgba(12, 17, 26, 0.98) 45%);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 26px;
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-    .flagship h3 { font-size: 1.45rem; font-weight: 700; margin: 6px 0 12px; }
-    .flagship p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 16px; }
-    .proof-list {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .proof-item {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      font-size: 0.84rem;
-      padding: 8px 10px;
-      background: rgba(7, 10, 15, 0.55);
+    .zoom-pill {
       border: 1px solid var(--border);
-      border-radius: 9px;
-    }
-    .proof-tag { color: var(--accent); font-size: 0.75rem; white-space: nowrap; }
-    .proof-desc { color: var(--text-muted); }
-
-    /* Diagram Lab Frame (fixes stark white image clash) */
-    .lab-frame {
-      display: flex;
-      flex-direction: column;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #0a0f18;
-      overflow: hidden;
-    }
-    .lab-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      background: rgba(255,255,255,0.03);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-    .lab-actions { display: flex; gap: 6px; }
-    .lab-mini-btn {
-      background: var(--surface-2);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.71rem;
-      font-family: 'JetBrains Mono', monospace;
+      background: var(--surface-soft);
+      color: var(--primary);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .lab-mini-btn:hover, .lab-mini-btn.active { color: var(--text); border-color: var(--accent); }
-    .lab-viewport {
-      flex: 1;
+    .diagram-body {
+      padding: 14px;
+      background: #ffffff;
+      cursor: zoom-in;
       display: grid;
       place-items: center;
-      padding: 12px;
-      background: #0d121b;
-      cursor: zoom-in;
-      min-height: 260px;
     }
-    .lab-viewport img {
+    .diagram-body img {
       width: 100%;
-      max-height: 310px;
+      max-height: 300px;
       object-fit: contain;
-      border-radius: 8px;
-      transition: filter 0.2s ease, transform 0.2s ease;
+      border-radius: 6px;
     }
-    .lab-viewport img.blueprint {
-      filter: invert(0.91) hue-rotate(180deg) contrast(1.06);
-    }
-    .lab-caption {
-      padding: 8px 12px;
-      font-size: 0.75rem;
-      color: var(--text-dim);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    html[data-theme="dark"] .diagram-body { background: #0d1524; }
+    html[data-theme="dark"] .diagram-body img { filter: invert(0.91) hue-rotate(180deg) contrast(1.05); }
 
     /* 3-col Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 18px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
-    .card:hover { border-color: rgba(255,255,255,0.18); transform: translateY(-2px); }
-    .card-kicker { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-    .card h4 { font-size: 1.04rem; font-weight: 700; margin-bottom: 8px; }
-    .card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--border-accent); }
+    .card-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .card h4 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
     .card-link {
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--cyan);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .card-link:hover { text-decoration: underline; }
 
-    /* Experience Timeline */
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
+    /* Experience */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .exp-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 20px 22px;
-    }
-    .exp-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.72rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin-bottom: 8px;
-    }
-    .exp-card h4 { font-size: 1.06rem; font-weight: 700; margin-bottom: 8px; }
-    .exp-card p { font-size: 0.9rem; color: var(--text-muted); }
-
-    /* Technical Stack (clean unlinked rows) */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .stack-col {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
     }
-    .stack-col h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .stack-row { margin-bottom: 11px; font-size: 0.87rem; color: var(--text-muted); }
-    .stack-row:last-child { margin-bottom: 0; }
-    .stack-row strong {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      margin-bottom: 2px;
-    }
+    .exp-card.green { border-top-color: var(--emerald); }
+    .exp-meta { font-size: 0.76rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .exp-card.green .exp-meta { color: var(--emerald); }
+    .exp-card h4 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; }
+    .exp-card p { font-size: 0.92rem; color: var(--text-muted); }
 
-    /* Contact Band */
-    .contact-band {
-      background: linear-gradient(120deg, rgba(16, 185, 129, 0.09), rgba(12, 17, 26, 0.96) 55%);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 28px;
+    /* Skills */
+    .skill-row { margin-bottom: 12px; }
+    .skill-row:last-child { margin-bottom: 0; }
+    .skill-row strong { display: block; font-size: 0.84rem; color: var(--text); margin-bottom: 2px; }
+    .skill-row span { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Contact */
+    .contact-card {
+      background: linear-gradient(135deg, var(--primary-soft), var(--emerald-soft));
+      border: 1px solid var(--border-accent);
+      border-radius: 22px;
+      padding: 32px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      box-shadow: var(--shadow);
     }
-    .contact-band h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
-    .contact-band p { font-size: 0.92rem; color: var(--text-muted); max-width: 58ch; }
+    .contact-card h3 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+    .contact-card p { font-size: 0.96rem; color: var(--text-muted); max-width: 56ch; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 22px 0 34px;
-      font-size: 0.82rem;
+      padding: 24px 0 36px;
+      font-size: 0.86rem;
       color: var(--text-dim);
     }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
     /* Lightbox Modal */
     .modal {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(3, 5, 9, 0.88);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
       display: none;
       place-items: center;
       padding: 24px;
@@ -477,31 +488,29 @@
     .modal-box {
       max-width: 1020px;
       width: 100%;
-      background: #0c111a;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: var(--shadow);
     }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 16px;
+      padding: 12px 18px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-weight: 700;
+      font-size: 0.9rem;
     }
-    .modal-img-wrap { padding: 16px; display: grid; place-items: center; max-height: 82vh; overflow: auto; }
-    .modal-img-wrap img { max-width: 100%; max-height: 75vh; border-radius: 8px; }
-    .modal-img-wrap img.blueprint { filter: invert(0.91) hue-rotate(180deg) contrast(1.06); }
+    .modal-body { padding: 16px; background: #ffffff; display: grid; place-items: center; max-height: 80vh; overflow: auto; }
+    .modal-body img { max-width: 100%; max-height: 74vh; }
+    html[data-theme="dark"] .modal-body { background: #0d1524; }
+    html[data-theme="dark"] .modal-body img { filter: invert(0.91) hue-rotate(180deg) contrast(1.05); }
 
     @media (max-width: 940px) {
-      .hero-grid, .flagship, .grid-3, .timeline, .stack-grid { grid-template-columns: 1fr; }
+      .hero-grid, .flagship, .grid-3, .grid-2 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-    }
-    @media (max-width: 520px) {
-      .dossier-metrics { grid-template-columns: repeat(2, 1fr); }
-      .m-cell:nth-child(2) { border-right: 0; }
-      .m-cell:nth-child(1), .m-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -510,21 +519,24 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand display">
-        <span class="brand-mark mono">HE</span>
-        hamdinou<span>.elkeihel</span>
+        <span class="brand-mark">HE</span>
+        Hamdinou <span>El Keihel</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
+      <nav class="nav-links" aria-label="Navigation">
         <a href="#projects" data-i18n="nav_projects">Projects</a>
         <a href="#experience" data-i18n="nav_experience">Experience</a>
-        <a href="#skills" data-i18n="nav_skills">Stack</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <div class="lang-toggle" role="group" aria-label="Language toggle">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <div class="seg-control" role="group" aria-label="Language toggle">
+          <button type="button" class="seg-btn active" data-lang="en">EN</button>
+          <button type="button" class="seg-btn" data-lang="fr">FR</button>
         </div>
-        <a href="https://elkeihel.me/ElKeihelNet/" class="btn btn-primary btn-sm" data-i18n="nav_cta">SOC Showcase</a>
+        <button type="button" id="themeToggle" class="icon-toggle" title="Switch Light / Dark theme" aria-label="Switch theme">
+          <span id="themeIcon">&#9790;</span>
+        </button>
+        <a href="https://elkeihel.me/ElKeihelNet/" class="btn btn-primary btn-sm" data-i18n="nav_cta">Live Lab</a>
       </div>
     </div>
   </header>
@@ -533,16 +545,16 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="kicker mono">
-            <span class="kicker-dot"></span>
-            <span data-i18n="hero_kicker">CYBERSECURITY &amp; NETWORK ENGINEERING · NOUAKCHOTT (GMT+0)</span>
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            <span data-i18n="hero_badge">Open to Remote Internships, IT Support &amp; Junior SOC Roles</span>
           </div>
-          <h1 class="display" data-i18n="hero_title">Securing networks with Zero-Trust segmentation &amp; real-time behavioral telemetry.</h1>
+          <h1 class="display" data-i18n="hero_title">Hi, I'm Hamdinou — I build secure networks and smart monitoring systems.</h1>
           <p class="lead" data-i18n="hero_lead">
-            <strong>Hamdinou El Keihel</strong> — BTS Cybersecurity &amp; Network student fluent in <strong>Arabic, French, and English</strong>. I design segmented pfSense topologies, Wazuh/Suricata/Zeek detection pipelines, and lightweight Python SOAR automation.
+            I'm a Cybersecurity &amp; Network Engineering student in Nouakchott (GMT+0), fluent in Arabic, French, and English. I enjoy turning complex network and security challenges into clean, reliable, and well-documented solutions.
           </p>
           <div class="hero-cta">
-            <a href="https://elkeihel.me/ElKeihelNet/" class="btn btn-primary" data-i18n="cta_lab">Explore ElKeihelNet Lab &rarr;</a>
+            <a href="https://elkeihel.me/ElKeihelNet/" class="btn btn-primary" data-i18n="cta_lab">View My Main Lab &rarr;</a>
             <button type="button" class="btn copy-email-btn" data-email="hamdinouyhy@gmail.com">
               <span data-i18n="cta_copy">Copy Email</span>
             </button>
@@ -551,53 +563,44 @@
           </div>
         </div>
 
-        <aside class="dossier" aria-label="Verified operator specifications">
-          <div class="dossier-head mono">
-            <div class="dots"><span></span><span></span><span></span></div>
-            <span>elkeihel@soc-lab ~ specs</span>
-          </div>
-          <div class="dossier-body">
-            <div class="spec-row">
-              <span class="spec-key mono" data-i18n="spec_loc_k">Availability</span>
-              <span class="spec-val ok" data-i18n="spec_loc_v">Remote Internship / Jr SOC</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key mono" data-i18n="spec_tz_k">Timezone</span>
-              <span class="spec-val">GMT+0 (UTC · EMEA Overlap)</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key mono" data-i18n="spec_lang_k">Languages</span>
-              <span class="spec-val" data-i18n="spec_lang_v">Arabic · French · English</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key mono" data-i18n="spec_intern_k">Field Training</span>
-              <span class="spec-val">Chinguitel Telecom (BTS)</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key mono">SIEM / NSM</span>
-              <span class="spec-val">Wazuh · Suricata · Zeek</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key mono" data-i18n="spec_soar_k">SOAR Engine</span>
-              <span class="spec-val">7/7 Python AI Rules · pfSense</span>
+        <aside class="profile-card" aria-label="Quick overview">
+          <div class="profile-top">
+            <div class="avatar display">HE</div>
+            <div>
+              <h2 class="display">Hamdinou Yahya El Keihel</h2>
+              <p data-i18n="card_role">Cybersecurity &amp; Network Student</p>
             </div>
           </div>
-          <div class="dossier-metrics">
-            <div class="m-cell">
-              <span class="m-num mono">6 VLANs</span>
-              <span class="m-lbl" data-i18n="m_vlans">Zero-Trust</span>
+          <div class="profile-list">
+            <div class="p-row">
+              <span class="p-key" data-i18n="p_k1">Location &amp; Hours</span>
+              <span class="p-val" data-i18n="p_v1">Nouakchott · GMT+0 (EU/Africa)</span>
             </div>
-            <div class="m-cell">
-              <span class="m-num mono">7 / 7</span>
-              <span class="m-lbl" data-i18n="m_rules">Live Detectors</span>
+            <div class="p-row">
+              <span class="p-key" data-i18n="p_k2">Languages</span>
+              <span class="p-val" data-i18n="p_v2">Arabic · French · English</span>
             </div>
-            <div class="m-cell">
-              <span class="m-num mono">6 IR</span>
-              <span class="m-lbl" data-i18n="m_playbooks">Playbooks</span>
+            <div class="p-row">
+              <span class="p-key" data-i18n="p_k3">Internship</span>
+              <span class="p-val">Chinguitel Telecom (BTS)</span>
             </div>
-            <div class="m-cell">
-              <span class="m-num mono">~28 MB</span>
-              <span class="m-lbl" data-i18n="m_ram">AI-SOC RAM</span>
+            <div class="p-row">
+              <span class="p-key" data-i18n="p_k4">Main Focus</span>
+              <span class="p-val green" data-i18n="p_v4">Network Defense &amp; IT Support</span>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div class="stat-box">
+              <span class="stat-num display">6</span>
+              <span class="stat-lbl" data-i18n="st_1">Network Zones</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num display">7 / 7</span>
+              <span class="stat-lbl" data-i18n="st_2">Auto-Detectors</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num display">3</span>
+              <span class="stat-lbl" data-i18n="st_3">Languages</span>
             </div>
           </div>
         </aside>
@@ -607,54 +610,54 @@
     <section id="projects" class="block">
       <div class="container">
         <div class="sec-head">
-          <div>
-            <div class="sec-kicker mono" data-i18n="proj_kicker">ENGINEERING PORTFOLIO</div>
-            <h2 class="sec-title display" data-i18n="proj_title">Featured Security &amp; Network Labs</h2>
-            <p class="sec-sub" data-i18n="proj_sub">Built hands-on, validated with live attack traffic, and documented publicly.</p>
-          </div>
+          <span class="sec-tag" data-i18n="proj_tag">Featured Work</span>
+          <h2 class="sec-title display" data-i18n="proj_title">Projects &amp; Practical Labs</h2>
+          <p class="sec-sub" data-i18n="proj_sub">Real environments I built from scratch, tested carefully, and documented step by step.</p>
         </div>
 
         <article class="flagship">
           <div>
-            <div class="sec-kicker mono" data-i18n="flag_kicker">FLAGSHIP ARCHITECTURE · BLUE TEAM &amp; SOAR</div>
-            <h3 class="display" data-i18n="flag_title">ElKeihelNet — Zero-Trust SOC &amp; Autonomous SOAR</h3>
+            <span class="sec-tag" data-i18n="flag_tag">Main Project · Network Defense</span>
+            <h3 class="display" data-i18n="flag_title">ElKeihelNet — Smart Company Network &amp; Auto-Defense Lab</h3>
             <p data-i18n="flag_desc">
-              End-to-end 6-VLAN Zero-Trust enterprise lab in GNS3 combining pfSense perimeter firewalling, passive TAP-SPAN mirroring into Suricata &amp; Zeek, Wazuh SIEM correlation, 6 Tier-1/Tier-2 IR runbooks, and a pure-Python behavioral AI-SOC daemon that auto-quarantines compromised hosts via pfSense URL tables.
+              A complete model of a secure company network built in GNS3. Each department stays separated across 6 protected zones, network traffic is monitored continuously, and suspicious devices are blocked automatically before threats can spread.
             </p>
-            <div class="proof-list">
-              <div class="proof-item">
-                <span class="proof-tag mono">AI-EXFIL-01</span>
-                <span class="proof-desc" data-i18n="proof_1">Detected 231.8x outbound ratio anomaly (Risk 86, MITRE T1048)</span>
+            <div class="highlights">
+              <div class="hl-item">
+                <div class="hl-check">&#10003;</div>
+                <div>
+                  <strong data-i18n="h1_t">Automatic Threat Blocking</strong>
+                  <span data-i18n="h1_d">Spots unusual outbound data transfers and blocks risky IPs automatically via pfSense.</span>
+                </div>
               </div>
-              <div class="proof-item">
-                <span class="proof-tag mono">AI-FUSION-01</span>
-                <span class="proof-desc" data-i18n="proof_2">Multi-stage threat correlation scoring Risk 100 on live replay</span>
+              <div class="hl-item">
+                <div class="hl-check">&#10003;</div>
+                <div>
+                  <strong data-i18n="h2_t">Tested Against 7 Real Scenarios</strong>
+                  <span data-i18n="h2_d">Verified with live network tests covering port scanning, DNS tunneling, and suspicious traffic.</span>
+                </div>
               </div>
-              <div class="proof-item">
-                <span class="proof-tag mono">SOAR-BLOCK</span>
-                <span class="proof-desc" data-i18n="proof_3">Automated pfSense alias quarantine + Wazuh active alerting</span>
+              <div class="hl-item">
+                <div class="hl-check">&#10003;</div>
+                <div>
+                  <strong data-i18n="h3_t">Clear Team Documentation</strong>
+                  <span data-i18n="h3_d">Includes 6 easy-to-follow response guides so any analyst can investigate alerts quickly.</span>
+                </div>
               </div>
             </div>
             <div class="hero-cta">
-              <a href="https://elkeihel.me/ElKeihelNet/" class="btn btn-primary" data-i18n="flag_btn_live">Launch Live Showcase</a>
-              <a href="https://github.com/hamdinouyhy/ElKeihelNet" target="_blank" rel="noopener" class="btn" data-i18n="flag_btn_repo">GitHub Repository</a>
+              <a href="https://elkeihel.me/ElKeihelNet/" class="btn btn-primary" data-i18n="flag_btn1">Explore Live Showcase</a>
+              <a href="https://github.com/hamdinouyhy/ElKeihelNet" target="_blank" rel="noopener" class="btn" data-i18n="flag_btn2">View on GitHub</a>
             </div>
           </div>
 
-          <div class="lab-frame">
-            <div class="lab-bar mono">
-              <span>gns3-topology.png — 6-VLAN + TAP-SPAN</span>
-              <div class="lab-actions">
-                <button type="button" id="blueprintToggle" class="lab-mini-btn active" data-i18n="btn_blueprint">Blueprint</button>
-                <button type="button" id="zoomBtn" class="lab-mini-btn" data-i18n="btn_zoom">Expand</button>
-              </div>
+          <div class="diagram-card">
+            <div class="diagram-top">
+              <span data-i18n="diag_lbl">Network Design Diagram (6 Zones + Monitoring)</span>
+              <button type="button" id="zoomBtn" class="zoom-pill" data-i18n="btn_zoom">Enlarge</button>
             </div>
-            <div class="lab-viewport" id="diagramTrigger" title="Click to expand topology">
-              <img id="topoImg" class="blueprint" src="https://raw.githubusercontent.com/hamdinouyhy/ElKeihelNet/main/screenshots/gns3-topology.png" alt="ElKeihelNet 6-VLAN Zero-Trust and TAP-SPAN SOC topology diagram" />
-            </div>
-            <div class="lab-caption mono">
-              <span data-i18n="cap_left">pfSense FW · ELKEIHEL-NSM1 (192.168.10.20)</span>
-              <span data-i18n="cap_right">Click diagram to inspect</span>
+            <div class="diagram-body" id="diagramTrigger" title="Click to enlarge">
+              <img src="https://raw.githubusercontent.com/hamdinouyhy/ElKeihelNet/main/screenshots/gns3-topology.png" alt="ElKeihelNet 6-Zone Network Security Diagram" />
             </div>
           </div>
         </article>
@@ -662,29 +665,29 @@
         <div class="grid-3">
           <article class="card">
             <div>
-              <div class="card-kicker mono" data-i18n="c1_k">ROUTING &amp; SWITCHING</div>
-              <h4 class="display" data-i18n="c1_t">CCNA Preparation Lab Journal</h4>
-              <p data-i18n="c1_d">Hands-on Cisco packet-level labs covering 802.1Q VLAN trunking, inter-VLAN routing, OSPF, ACL filtering, and subnet design.</p>
+              <span class="card-badge" data-i18n="c1_b">Networking</span>
+              <h4 class="display" data-i18n="c1_t">CCNA Lab Journal</h4>
+              <p data-i18n="c1_d">Step-by-step Cisco practice labs covering VLAN setup, inter-VLAN routing, OSPF, firewall rules, and IP subnetting.</p>
             </div>
-            <a href="https://github.com/hamdinouyhy/Network-CCNA-preparation" target="_blank" rel="noopener" class="card-link" data-i18n="c1_a">View Labs on GitHub &rarr;</a>
+            <a href="https://github.com/hamdinouyhy/Network-CCNA-preparation" target="_blank" rel="noopener" class="card-link" data-i18n="c1_a">View Labs &rarr;</a>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-kicker mono" data-i18n="c2_k">SOC OPERATIONS</div>
+              <span class="card-badge" data-i18n="c2_b">Security Guides</span>
               <h4 class="display" data-i18n="c2_t">Incident Response Playbooks</h4>
-              <p data-i18n="c2_d">6 standardized Tier-1/Tier-2 runbooks mapping DNS tunneling, NXDOMAIN bursts, C2 beaconing, recon, exfiltration, and SOAR quarantine to MITRE ATT&amp;CK.</p>
+              <p data-i18n="c2_d">6 practical checklists explaining how to spot, verify, and contain common network attacks step by step.</p>
             </div>
-            <a href="https://github.com/hamdinouyhy/ElKeihelNet/tree/main/docs/playbooks" target="_blank" rel="noopener" class="card-link" data-i18n="c2_a">Read Playbooks &rarr;</a>
+            <a href="https://github.com/hamdinouyhy/ElKeihelNet/tree/main/docs/playbooks" target="_blank" rel="noopener" class="card-link" data-i18n="c2_a">Read Guides &rarr;</a>
           </article>
 
           <article class="card">
             <div>
-              <div class="card-kicker mono" data-i18n="c3_k">CREDENTIALS</div>
-              <h4 class="display" data-i18n="c3_t">Certifications &amp; Digital Badges</h4>
-              <p data-i18n="c3_d">Public verified archive of completed cybersecurity analyst, Cisco networking, and Linux system administration credentials.</p>
+              <span class="card-badge" data-i18n="c3_b">Achievements</span>
+              <h4 class="display" data-i18n="c3_t">Certificates &amp; Badges</h4>
+              <p data-i18n="c3_d">Public collection of completed training certificates in cybersecurity fundamentals, networking, and Linux.</p>
             </div>
-            <a href="https://github.com/hamdinouyhy/certificates" target="_blank" rel="noopener" class="card-link" data-i18n="c3_a">View Certificates &rarr;</a>
+            <a href="https://github.com/hamdinouyhy/certificates" target="_blank" rel="noopener" class="card-link" data-i18n="c3_a">See Certificates &rarr;</a>
           </article>
         </div>
       </div>
@@ -693,30 +696,22 @@
     <section id="experience" class="block">
       <div class="container">
         <div class="sec-head">
-          <div>
-            <div class="sec-kicker mono" data-i18n="exp_kicker">FIELD &amp; LAB TRACK RECORD</div>
-            <h2 class="sec-title display" data-i18n="exp_title">Training &amp; Hands-On Validation</h2>
-            <p class="sec-sub" data-i18n="exp_sub">Combining carrier telecom operations in Nouakchott with purple-team detection engineering.</p>
-          </div>
+          <span class="sec-tag" data-i18n="exp_tag">Background</span>
+          <h2 class="sec-title display" data-i18n="exp_title">Experience &amp; Training</h2>
+          <p class="sec-sub" data-i18n="exp_sub">Combining real telecom field experience with dedicated home-lab practice.</p>
         </div>
 
-        <div class="timeline">
+        <div class="grid-2">
           <div class="exp-card">
-            <div class="exp-meta mono">
-              <span data-i18n="e1_k">TELECOM INTERNSHIP · NOUAKCHOTT</span>
-              <span>2026</span>
-            </div>
-            <h4 class="display" data-i18n="e1_t">Chinguitel — BTS Network Engineering Intern</h4>
-            <p data-i18n="e1_d">Completed practical field training in telecom &amp; enterprise network operations, infrastructure diagnostics, physical layer checks, and day-to-day technical support.</p>
+            <div class="exp-meta" data-i18n="e1_k">Telecom Internship · Nouakchott</div>
+            <h4 class="display" data-i18n="e1_t">Chinguitel — Network Engineering Intern</h4>
+            <p data-i18n="e1_d">Completed practical BTS field training supporting enterprise and telecom network operations, checking infrastructure health, and assisting with daily troubleshooting.</p>
           </div>
 
-          <div class="exp-card">
-            <div class="exp-meta mono">
-              <span data-i18n="e2_k">SELF-DIRECTED HOMELAB</span>
-              <span>PURPLE TEAM</span>
-            </div>
-            <h4 class="display" data-i18n="e2_t">Detection Engineering &amp; Automated Containment</h4>
-            <p data-i18n="e2_d">Validated all 7 behavioral Python threat detectors end-to-end against live DNS tunneling, NXDOMAIN floods, C2 beaconing, port scanning, and high-ratio exfiltration traffic.</p>
+          <div class="exp-card green">
+            <div class="exp-meta" data-i18n="e2_k">Hands-On Lab Practice</div>
+            <h4 class="display" data-i18n="e2_t">Security Monitoring &amp; Automation</h4>
+            <p data-i18n="e2_d">Built and tested my own monitoring environment from scratch, tuning alert dashboards and writing lightweight Python scripts to block threats automatically.</p>
           </div>
         </div>
       </div>
@@ -725,33 +720,40 @@
     <section id="skills" class="block">
       <div class="container">
         <div class="sec-head">
-          <div>
-            <div class="sec-kicker mono" data-i18n="sk_kicker">OPERATIONAL TOOLKIT</div>
-            <h2 class="sec-title display" data-i18n="sk_title">Core Technical Stack</h2>
-            <p class="sec-sub" data-i18n="sk_sub">Tools operated daily across segmented routing, passive telemetry, and incident response.</p>
-          </div>
+          <span class="sec-tag" data-i18n="sk_tag">What I Work With</span>
+          <h2 class="sec-title display" data-i18n="sk_title">Tools &amp; Core Skills</h2>
+          <p class="sec-sub" data-i18n="sk_sub">Technologies I use comfortably in day-to-day networking, Linux, and security work.</p>
         </div>
 
-        <div class="stack-grid">
-          <div class="stack-col">
-            <h4 class="display" data-i18n="s1_t">Networking &amp; Perimeter</h4>
-            <div class="stack-row"><strong data-i18n="s1_r1_k">Firewalls</strong><span data-i18n="s1_r1_v">pfSense Zero-Trust &amp; URL-Table SOAR</span></div>
-            <div class="stack-row"><strong data-i18n="s1_r2_k">Switching</strong><span data-i18n="s1_r2_v">802.1Q Trunking, 6-VLAN Segmentation</span></div>
-            <div class="stack-row"><strong>Protocols</strong><span>TCP/IP, DNS, DHCP, SSH, HTTP/TLS, TAP-SPAN</span></div>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <span class="card-badge" data-i18n="s1_b">01 · Networks</span>
+              <h4 class="display" data-i18n="s1_t">Networking &amp; Firewalls</h4>
+              <div class="skill-row"><strong data-i18n="s1_r1_k">Firewall Protection</strong><span>pfSense, Access Rules, Auto-Blocking</span></div>
+              <div class="skill-row"><strong data-i18n="s1_r2_k">Network Design</strong><span data-i18n="s1_r2_v">6-VLAN Segmentation, 802.1Q Trunking</span></div>
+              <div class="skill-row"><strong data-i18n="s1_r3_k">Core Protocols</strong><span>TCP/IP, DNS, DHCP, SSH, HTTP/TLS</span></div>
+            </div>
           </div>
 
-          <div class="stack-col">
-            <h4 class="display" data-i18n="s2_t">SOC, NSM &amp; SIEM</h4>
-            <div class="stack-row"><strong>SIEM</strong><span>Wazuh Manager, OpenSearch Indexer, Custom XML Rules</span></div>
-            <div class="stack-row"><strong>NSM / IDS</strong><span>Suricata Signatures &amp; Zeek Structured Logs</span></div>
-            <div class="stack-row"><strong data-i18n="s2_r3_k">Frameworks</strong><span data-i18n="s2_r3_v">MITRE ATT&amp;CK, Tier-1/Tier-2 IR Playbooks</span></div>
+          <div class="card">
+            <div>
+              <span class="card-badge" data-i18n="s2_b">02 · Security</span>
+              <h4 class="display" data-i18n="s2_t">Monitoring &amp; Alerts</h4>
+              <div class="skill-row"><strong data-i18n="s2_r1_k">Security Dashboards</strong><span>Wazuh SIEM, OpenSearch</span></div>
+              <div class="skill-row"><strong data-i18n="s2_r2_k">Traffic Inspection</strong><span>Suricata &amp; Zeek Network Sensors</span></div>
+              <div class="skill-row"><strong data-i18n="s2_r3_k">Incident Response</strong><span data-i18n="s2_r3_v">Step-by-Step Playbooks &amp; MITRE ATT&amp;CK</span></div>
+            </div>
           </div>
 
-          <div class="stack-col">
-            <h4 class="display" data-i18n="s3_t">Systems &amp; Automation</h4>
-            <div class="stack-row"><strong data-i18n="s3_r1_k">OS &amp; Containers</strong><span>Ubuntu Linux, Docker Compose, systemd</span></div>
-            <div class="stack-row"><strong data-i18n="s3_r2_k">Code &amp; CI</strong><span>Python 3, Bash, GitHub Actions, Git</span></div>
-            <div class="stack-row"><strong data-i18n="s3_r3_k">Ops Tooling</strong><span>GNS3, VMware, Termius Pro, Notion</span></div>
+          <div class="card">
+            <div>
+              <span class="card-badge" data-i18n="s3_b">03 · Systems</span>
+              <h4 class="display" data-i18n="s3_t">Linux &amp; Automation</h4>
+              <div class="skill-row"><strong data-i18n="s3_r1_k">Servers &amp; Containers</strong><span>Ubuntu Linux, Docker Compose, systemd</span></div>
+              <div class="skill-row"><strong data-i18n="s3_r2_k">Coding &amp; Version Control</strong><span>Python 3, Bash, Git &amp; GitHub</span></div>
+              <div class="skill-row"><strong data-i18n="s3_r3_k">Daily Workspace</strong><span>GNS3, VMware, Termius, Notion</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -759,16 +761,16 @@
 
     <section id="contact" class="block">
       <div class="container">
-        <div class="contact-band">
+        <div class="contact-card">
           <div>
-            <h3 class="display" data-i18n="ct_title">Ready for Remote Internships &amp; Junior SOC / IT Support</h3>
-            <p data-i18n="ct_desc">Available across EMEA (GMT+0 full business-hours overlap) in English, French, or Arabic for remote security, IT support, or Linux/networking collaborations.</p>
+            <h3 class="display" data-i18n="ct_title">Let's Work Together</h3>
+            <p data-i18n="ct_desc">Looking for a motivated, trilingual intern or junior teammate in GMT+0? Feel free to copy my email or connect on LinkedIn — I reply quickly in English, French, or Arabic.</p>
           </div>
           <div class="contact-actions">
             <button type="button" class="btn btn-primary copy-email-btn" data-email="hamdinouyhy@gmail.com">
               <span data-i18n="cta_copy_full">Copy hamdinouyhy@gmail.com</span>
             </button>
-            <a href="mailto:hamdinouyhy@gmail.com" class="btn" data-i18n="ct_mail">Open Mail App</a>
+            <a href="mailto:hamdinouyhy@gmail.com" class="btn" data-i18n="ct_mail">Send Email</a>
             <a href="https://www.linkedin.com/in/hamdinou-el-keihel-b7955b3b0/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
           </div>
         </div>
@@ -779,18 +781,18 @@
   <footer>
     <div class="container footer-inner">
       <span>&copy; 2026 Hamdinou El Keihel &middot; Nouakchott, Mauritania (GMT+0)</span>
-      <span class="mono">elkeihel.me &middot; AR / FR / EN</span>
+      <span>elkeihel.me &middot; Arabic / French / English</span>
     </div>
   </footer>
 
-  <div class="modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Topology diagram preview">
+  <div class="modal" id="imgModal" role="dialog" aria-modal="true" aria-label="Network diagram preview">
     <div class="modal-box">
-      <div class="modal-head mono">
-        <span>ElKeihelNet — Zero-Trust 6-VLAN &amp; TAP-SPAN Topology</span>
-        <button type="button" id="closeModal" class="lab-mini-btn">ESC / Close</button>
+      <div class="modal-head">
+        <span data-i18n="diag_lbl">Network Design Diagram (6 Zones + Monitoring)</span>
+        <button type="button" id="closeModal" class="zoom-pill">Close</button>
       </div>
-      <div class="modal-img-wrap">
-        <img id="modalImg" class="blueprint" src="https://raw.githubusercontent.com/hamdinouyhy/ElKeihelNet/main/screenshots/gns3-topology.png" alt="Expanded ElKeihelNet topology diagram" />
+      <div class="modal-body">
+        <img src="https://raw.githubusercontent.com/hamdinouyhy/ElKeihelNet/main/screenshots/gns3-topology.png" alt="Expanded ElKeihelNet diagram" />
       </div>
     </div>
   </div>
@@ -801,160 +803,172 @@
         en: {
           nav_projects: "Projects",
           nav_experience: "Experience",
-          nav_skills: "Stack",
+          nav_skills: "Skills",
           nav_contact: "Contact",
-          nav_cta: "SOC Showcase",
-          hero_kicker: "CYBERSECURITY & NETWORK ENGINEERING · NOUAKCHOTT (GMT+0)",
-          hero_title: "Securing networks with Zero-Trust segmentation & real-time behavioral telemetry.",
-          hero_lead: "<strong>Hamdinou El Keihel</strong> — BTS Cybersecurity &amp; Network student fluent in <strong>Arabic, French, and English</strong>. I design segmented pfSense topologies, Wazuh/Suricata/Zeek detection pipelines, and lightweight Python SOAR automation.",
-          cta_lab: "Explore ElKeihelNet Lab →",
+          nav_cta: "Live Lab",
+          hero_badge: "Open to Remote Internships, IT Support & Junior SOC Roles",
+          hero_title: "Hi, I'm Hamdinou — I build secure networks and smart monitoring systems.",
+          hero_lead: "I'm a Cybersecurity & Network Engineering student in Nouakchott (GMT+0), fluent in Arabic, French, and English. I enjoy turning complex network and security challenges into clean, reliable, and well-documented solutions.",
+          cta_lab: "View My Main Lab →",
           cta_copy: "Copy Email",
           cta_copy_full: "Copy hamdinouyhy@gmail.com",
           copied: "Copied!",
-          spec_loc_k: "Availability",
-          spec_loc_v: "Remote Internship / Jr SOC",
-          spec_tz_k: "Timezone",
-          spec_lang_k: "Languages",
-          spec_lang_v: "Arabic · French · English",
-          spec_intern_k: "Field Training",
-          spec_soar_k: "SOAR Engine",
-          m_vlans: "Zero-Trust",
-          m_rules: "Live Detectors",
-          m_playbooks: "Playbooks",
-          m_ram: "AI-SOC RAM",
-          proj_kicker: "ENGINEERING PORTFOLIO",
-          proj_title: "Featured Security & Network Labs",
-          proj_sub: "Built hands-on, validated with live attack traffic, and documented publicly.",
-          flag_kicker: "FLAGSHIP ARCHITECTURE · BLUE TEAM & SOAR",
-          flag_title: "ElKeihelNet — Zero-Trust SOC & Autonomous SOAR",
-          flag_desc: "End-to-end 6-VLAN Zero-Trust enterprise lab in GNS3 combining pfSense perimeter firewalling, passive TAP-SPAN mirroring into Suricata & Zeek, Wazuh SIEM correlation, 6 Tier-1/Tier-2 IR runbooks, and a pure-Python behavioral AI-SOC daemon that auto-quarantines compromised hosts via pfSense URL tables.",
-          proof_1: "Detected 231.8x outbound ratio anomaly (Risk 86, MITRE T1048)",
-          proof_2: "Multi-stage threat correlation scoring Risk 100 on live replay",
-          proof_3: "Automated pfSense alias quarantine + Wazuh active alerting",
-          flag_btn_live: "Launch Live Showcase",
-          flag_btn_repo: "GitHub Repository",
-          btn_blueprint: "Blueprint",
-          btn_zoom: "Expand",
-          cap_left: "pfSense FW · ELKEIHEL-NSM1 (192.168.10.20)",
-          cap_right: "Click diagram to inspect",
-          c1_k: "ROUTING & SWITCHING",
-          c1_t: "CCNA Preparation Lab Journal",
-          c1_d: "Hands-on Cisco packet-level labs covering 802.1Q VLAN trunking, inter-VLAN routing, OSPF, ACL filtering, and subnet design.",
-          c1_a: "View Labs on GitHub →",
-          c2_k: "SOC OPERATIONS",
+          card_role: "Cybersecurity & Network Student",
+          p_k1: "Location & Hours",
+          p_v1: "Nouakchott · GMT+0 (EU/Africa)",
+          p_k2: "Languages",
+          p_v2: "Arabic · French · English",
+          p_k3: "Internship",
+          p_k4: "Main Focus",
+          p_v4: "Network Defense & IT Support",
+          st_1: "Network Zones",
+          st_2: "Auto-Detectors",
+          st_3: "Languages",
+          proj_tag: "Featured Work",
+          proj_title: "Projects & Practical Labs",
+          proj_sub: "Real environments I built from scratch, tested carefully, and documented step by step.",
+          flag_tag: "Main Project · Network Defense",
+          flag_title: "ElKeihelNet — Smart Company Network & Auto-Defense Lab",
+          flag_desc: "A complete model of a secure company network built in GNS3. Each department stays separated across 6 protected zones, network traffic is monitored continuously, and suspicious devices are blocked automatically before threats can spread.",
+          h1_t: "Automatic Threat Blocking",
+          h1_d: "Spots unusual outbound data transfers and blocks risky IPs automatically via pfSense.",
+          h2_t: "Tested Against 7 Real Scenarios",
+          h2_d: "Verified with live network tests covering port scanning, DNS tunneling, and suspicious traffic.",
+          h3_t: "Clear Team Documentation",
+          h3_d: "Includes 6 easy-to-follow response guides so any analyst can investigate alerts quickly.",
+          flag_btn1: "Explore Live Showcase",
+          flag_btn2: "View on GitHub",
+          diag_lbl: "Network Design Diagram (6 Zones + Monitoring)",
+          btn_zoom: "Enlarge",
+          c1_b: "Networking",
+          c1_t: "CCNA Lab Journal",
+          c1_d: "Step-by-step Cisco practice labs covering VLAN setup, inter-VLAN routing, OSPF, firewall rules, and IP subnetting.",
+          c1_a: "View Labs →",
+          c2_b: "Security Guides",
           c2_t: "Incident Response Playbooks",
-          c2_d: "6 standardized Tier-1/Tier-2 runbooks mapping DNS tunneling, NXDOMAIN bursts, C2 beaconing, recon, exfiltration, and SOAR quarantine to MITRE ATT&CK.",
-          c2_a: "Read Playbooks →",
-          c3_k: "CREDENTIALS",
-          c3_t: "Certifications & Digital Badges",
-          c3_d: "Public verified archive of completed cybersecurity analyst, Cisco networking, and Linux system administration credentials.",
-          c3_a: "View Certificates →",
-          exp_kicker: "FIELD & LAB TRACK RECORD",
-          exp_title: "Training & Hands-On Validation",
-          exp_sub: "Combining carrier telecom operations in Nouakchott with purple-team detection engineering.",
-          e1_k: "TELECOM INTERNSHIP · NOUAKCHOTT",
-          e1_t: "Chinguitel — BTS Network Engineering Intern",
-          e1_d: "Completed practical field training in telecom & enterprise network operations, infrastructure diagnostics, physical layer checks, and day-to-day technical support.",
-          e2_k: "SELF-DIRECTED HOMELAB",
-          e2_t: "Detection Engineering & Automated Containment",
-          e2_d: "Validated all 7 behavioral Python threat detectors end-to-end against live DNS tunneling, NXDOMAIN floods, C2 beaconing, port scanning, and high-ratio exfiltration traffic.",
-          sk_kicker: "OPERATIONAL TOOLKIT",
-          sk_title: "Core Technical Stack",
-          sk_sub: "Tools operated daily across segmented routing, passive telemetry, and incident response.",
-          s1_t: "Networking & Perimeter",
-          s1_r1_k: "Firewalls",
-          s1_r1_v: "pfSense Zero-Trust & URL-Table SOAR",
-          s1_r2_k: "Switching",
-          s1_r2_v: "802.1Q Trunking, 6-VLAN Segmentation",
-          s2_t: "SOC, NSM & SIEM",
-          s2_r3_k: "Frameworks",
-          s2_r3_v: "MITRE ATT&CK, Tier-1/Tier-2 IR Playbooks",
-          s3_t: "Systems & Automation",
-          s3_r1_k: "OS & Containers",
-          s3_r2_k: "Code & CI",
-          s3_r3_k: "Ops Tooling",
-          ct_title: "Ready for Remote Internships & Junior SOC / IT Support",
-          ct_desc: "Available across EMEA (GMT+0 full business-hours overlap) in English, French, or Arabic for remote security, IT support, or Linux/networking collaborations.",
-          ct_mail: "Open Mail App"
+          c2_d: "6 practical checklists explaining how to spot, verify, and contain common network attacks step by step.",
+          c2_a: "Read Guides →",
+          c3_b: "Achievements",
+          c3_t: "Certificates & Badges",
+          c3_d: "Public collection of completed training certificates in cybersecurity fundamentals, networking, and Linux.",
+          c3_a: "See Certificates →",
+          exp_tag: "Background",
+          exp_title: "Experience & Training",
+          exp_sub: "Combining real telecom field experience with dedicated home-lab practice.",
+          e1_k: "Telecom Internship · Nouakchott",
+          e1_t: "Chinguitel — Network Engineering Intern",
+          e1_d: "Completed practical BTS field training supporting enterprise and telecom network operations, checking infrastructure health, and assisting with daily troubleshooting.",
+          e2_k: "Hands-On Lab Practice",
+          e2_t: "Security Monitoring & Automation",
+          e2_d: "Built and tested my own monitoring environment from scratch, tuning alert dashboards and writing lightweight Python scripts to block threats automatically.",
+          sk_tag: "What I Work With",
+          sk_title: "Tools & Core Skills",
+          sk_sub: "Technologies I use comfortably in day-to-day networking, Linux, and security work.",
+          s1_b: "01 · Networks",
+          s1_t: "Networking & Firewalls",
+          s1_r1_k: "Firewall Protection",
+          s1_r2_k: "Network Design",
+          s1_r2_v: "6-VLAN Segmentation, 802.1Q Trunking",
+          s1_r3_k: "Core Protocols",
+          s2_b: "02 · Security",
+          s2_t: "Monitoring & Alerts",
+          s2_r1_k: "Security Dashboards",
+          s2_r2_k: "Traffic Inspection",
+          s2_r3_k: "Incident Response",
+          s2_r3_v: "Step-by-Step Playbooks & MITRE ATT&CK",
+          s3_b: "03 · Systems",
+          s3_t: "Linux & Automation",
+          s3_r1_k: "Servers & Containers",
+          s3_r2_k: "Coding & Version Control",
+          s3_r3_k: "Daily Workspace",
+          ct_title: "Let's Work Together",
+          ct_desc: "Looking for a motivated, trilingual intern or junior teammate in GMT+0? Feel free to copy my email or connect on LinkedIn — I reply quickly in English, French, or Arabic.",
+          ct_mail: "Send Email"
         },
         fr: {
           nav_projects: "Projets",
           nav_experience: "Parcours",
           nav_skills: "Compétences",
           nav_contact: "Contact",
-          nav_cta: "Démo SOC",
-          hero_kicker: "CYBERSÉCURITÉ & RÉSEAUX · NOUAKCHOTT (GMT+0)",
-          hero_title: "Sécuriser les réseaux par segmentation Zero-Trust et télémétrie comportementale.",
-          hero_lead: "<strong>Hamdinou El Keihel</strong> — Étudiant BTS Réseaux &amp; Cybersécurité trilingue (<strong>Arabe, Français, Anglais</strong>). Je conçois des architectures pfSense segmentées, des pipelines SIEM/NSM Wazuh-Suricata-Zeek et des moteurs SOAR Python légers.",
-          cta_lab: "Explorer le Lab ElKeihelNet →",
+          nav_cta: "Voir le Lab",
+          hero_badge: "Disponible pour Stages Remote, Support IT & SOC Junior",
+          hero_title: "Bonjour, je suis Hamdinou — je conçois des réseaux sûrs et bien surveillés.",
+          hero_lead: "Étudiant en Cybersécurité & Réseaux à Nouakchott (GMT+0), je parle couramment arabe, français et anglais. J'aime transformer des défis techniques en solutions simples, fiables et bien documentées.",
+          cta_lab: "Voir mon Projet Principal →",
           cta_copy: "Copier l'email",
           cta_copy_full: "Copier hamdinouyhy@gmail.com",
           copied: "Copié !",
-          spec_loc_k: "Disponibilité",
-          spec_loc_v: "Stage Remote / SOC Junior",
-          spec_tz_k: "Fuseau horaire",
-          spec_lang_k: "Langues",
-          spec_lang_v: "Arabe · Français · Anglais",
-          spec_intern_k: "Stage Terrain",
-          spec_soar_k: "Moteur SOAR",
-          m_vlans: "Zero-Trust",
-          m_rules: "Détecteurs Actifs",
-          m_playbooks: "Playbooks IR",
-          m_ram: "RAM AI-SOC",
-          proj_kicker: "PORTFOLIO D'INGÉNIERIE",
-          proj_title: "Projets Sécurité & Réseaux",
-          proj_sub: "Conçus en laboratoire réel, validés par trafic offensif et documentés publiquement.",
-          flag_kicker: "ARCHITECTURE PHARE · BLUE TEAM & SOAR",
-          flag_title: "ElKeihelNet — SOC Zero-Trust & SOAR Autonome",
-          flag_desc: "Laboratoire d'entreprise Zero-Trust à 6 VLAN sous GNS3 combinant pare-feu pfSense, capture passive TAP-SPAN vers Suricata & Zeek, corrélation SIEM Wazuh, 6 playbooks IR Niveau 1/2 et un démon Python AI-SOC isolant automatiquement les hôtes compromis via tables URL pfSense.",
-          proof_1: "Détection d'anomalie exfiltration 231,8x (Score 86, MITRE T1048)",
-          proof_2: "Corrélation multi-étapes atteignant un score de risque 100",
-          proof_3: "Quarantaine automatique via alias pfSense + alerte Wazuh",
-          flag_btn_live: "Ouvrir la Démo Live",
-          flag_btn_repo: "Dépôt GitHub",
-          btn_blueprint: "Blueprint",
+          card_role: "Étudiant Cybersécurité & Réseaux",
+          p_k1: "Localisation & Horaires",
+          p_v1: "Nouakchott · GMT+0 (Europe/Afrique)",
+          p_k2: "Langues",
+          p_v2: "Arabe · Français · Anglais",
+          p_k3: "Stage",
+          p_k4: "Spécialité",
+          p_v4: "Défense Réseau & Support IT",
+          st_1: "Zones Réseau",
+          st_2: "Détecteurs Auto",
+          st_3: "Langues",
+          proj_tag: "Réalisations",
+          proj_title: "Projets & Travaux Pratiques",
+          proj_sub: "Des environnements réels construits de zéro, testés et documentés étape par étape.",
+          flag_tag: "Projet Principal · Sécurité Réseau",
+          flag_title: "ElKeihelNet — Réseau d'Entreprise Sécurisé & Défense Auto",
+          flag_desc: "Un modèle complet de réseau d'entreprise sécurisé sous GNS3. Chaque service est isolé dans 6 zones protégées, le trafic est analysé en continu et les appareils suspects sont bloqués automatiquement.",
+          h1_t: "Blocage Automatique des Menaces",
+          h1_d: "Repère les transferts de données anormaux et bloque les adresses risquées via pfSense.",
+          h2_t: "Testé sur 7 Scénarios Réels",
+          h2_d: "Validé avec de vrais tests réseau incluant scans de ports, tunneling DNS et trafic suspect.",
+          h3_t: "Documentation Claire pour l'Équipe",
+          h3_d: "Comprend 6 guides simples pour aider chaque analyste à réagir rapidement face aux alertes.",
+          flag_btn1: "Ouvrir la Démo Live",
+          flag_btn2: "Voir sur GitHub",
+          diag_lbl: "Schéma du Réseau (6 Zones + Surveillance)",
           btn_zoom: "Agrandir",
-          cap_left: "Pare-feu pfSense · ELKEIHEL-NSM1 (192.168.10.20)",
-          cap_right: "Cliquer pour agrandir",
-          c1_k: "ROUTAGE & COMMUTATION",
-          c1_t: "Journal de Labs CCNA",
-          c1_d: "Travaux pratiques Cisco couvrant le trunking 802.1Q, routage inter-VLAN, OSPF, listes ACL et plan d'adressage.",
-          c1_a: "Voir les labs sur GitHub →",
-          c2_k: "OPÉRATIONS SOC",
+          c1_b: "Réseaux",
+          c1_t: "Cahier de Labs CCNA",
+          c1_d: "Travaux pratiques Cisco étape par étape : VLAN, routage inter-VLAN, OSPF, règles pare-feu et adressage IP.",
+          c1_a: "Voir les labs →",
+          c2_b: "Guides Sécurité",
           c2_t: "Playbooks de Réponse aux Incidents",
-          c2_d: "6 procédures Niveau 1/2 couvrant tunneling DNS, rafales NXDOMAIN, C2 beaconing, scan, exfiltration et quarantaine SOAR (MITRE ATT&CK).",
-          c2_a: "Lire les playbooks →",
-          c3_k: "CERTIFICATIONS",
-          c3_t: "Certifications & Badges",
-          c3_d: "Archive publique des certifications obtenues en analyse cybersécurité, réseaux Cisco et administration Linux.",
+          c2_d: "6 fiches pratiques expliquant comment repérer, vérifier et stopper les attaques réseau courantes.",
+          c2_a: "Lire les guides →",
+          c3_b: "Certifications",
+          c3_t: "Certificats & Badges",
+          c3_d: "Collection publique des certificats obtenus en cybersécurité, réseaux et administration Linux.",
           c3_a: "Voir les certificats →",
-          exp_kicker: "EXPÉRIENCE TERRAIN & LABO",
-          exp_title: "Formation & Validation Pratique",
-          exp_sub: "Alliance entre exploitation télécom à Nouakchott et ingénierie de détection Purple-Team.",
-          e1_k: "STAGE TÉLÉCOM · NOUAKCHOTT",
-          e1_t: "Chinguitel — Stagiaire Réseaux BTS",
-          e1_d: "Stage pratique au sein des opérations réseaux et télécoms : diagnostic d'infrastructure, vérifications couche physique et support technique.",
-          e2_k: "HOMELAB INDÉPENDANT",
-          e2_t: "Ingénierie de Détection & Remédiation Auto",
-          e2_d: "Validation de bout en bout des 7 détecteurs comportementaux Python face au tunneling DNS, C2 beaconing, scans et exfiltration réelle.",
-          sk_kicker: "ENVIRONNEMENT TECHNIQUE",
-          sk_title: "Stack Technique Principale",
-          sk_sub: "Outils maîtrisés au quotidien pour le routage segmenté, la télémétrie passive et la réponse à incident.",
-          s1_t: "Réseaux & Périmètre",
-          s1_r1_k: "Pare-feu",
-          s1_r1_v: "pfSense Zero-Trust & SOAR URL-Table",
-          s1_r2_k: "Commutation",
-          s1_r2_v: "Trunking 802.1Q, Segmentation 6 VLAN",
-          s2_t: "SOC, NSM & SIEM",
-          s2_r3_k: "Référentiels",
-          s2_r3_v: "MITRE ATT&CK, Playbooks IR N1/N2",
-          s3_t: "Systèmes & Automatisation",
-          s3_r1_k: "OS & Conteneurs",
-          s3_r2_k: "Code & CI",
-          s3_r3_k: "Outils Ops",
-          ct_title: "Disponible pour Stage Remote & Poste SOC / Support IT Junior",
-          ct_desc: "Disponible en zone EMEA (GMT+0, horaires européens complets) en français, anglais ou arabe pour stages sécurité, support IT ou projets Linux/réseaux.",
-          ct_mail: "Ouvrir Messagerie"
+          exp_tag: "Parcours",
+          exp_title: "Expérience & Formation",
+          exp_sub: "Alliance entre expérience terrain en télécoms et pratique quotidienne en laboratoire.",
+          e1_k: "Stage Télécom · Nouakchott",
+          e1_t: "Chinguitel — Stagiaire Ingénierie Réseaux",
+          e1_d: "Stage pratique BTS en exploitation réseau : vérification d'infrastructure, support technique quotidien et diagnostic d'incidents.",
+          e2_k: "Pratique en Laboratoire",
+          e2_t: "Surveillance Sécurité & Automatisation",
+          e2_d: "Création complète d'un environnement de surveillance avec tableaux de bord et scripts Python légers pour bloquer les menaces automatiquement.",
+          sk_tag: "Boîte à Outils",
+          sk_title: "Compétences & Outils",
+          sk_sub: "Technologies utilisées au quotidien pour le réseau, Linux et la cybersécurité.",
+          s1_b: "01 · Réseaux",
+          s1_t: "Réseaux & Pare-feu",
+          s1_r1_k: "Protection Pare-feu",
+          s1_r2_k: "Architecture Réseau",
+          s1_r2_v: "Segmentation 6 VLAN, Trunking 802.1Q",
+          s1_r3_k: "Protocoles Clés",
+          s2_b: "02 · Sécurité",
+          s2_t: "Surveillance & Alertes",
+          s2_r1_k: "Tableaux de Bord",
+          s2_r2_k: "Analyse de Trafic",
+          s2_r3_k: "Réponse à Incident",
+          s2_r3_v: "Guides Pratiques & MITRE ATT&CK",
+          s3_b: "03 · Systèmes",
+          s3_t: "Linux & Automatisation",
+          s3_r1_k: "Serveurs & Conteneurs",
+          s3_r2_k: "Code & Versioning",
+          s3_r3_k: "Outils Quotidiens",
+          ct_title: "Travaillons Ensemble",
+          ct_desc: "Vous cherchez un stagiaire motivé et trilingue sur le fuseau GMT+0 ? Copiez mon email ou contactez-moi sur LinkedIn — je réponds vite en français, anglais ou arabe.",
+          ct_mail: "Envoyer un Email"
         }
       };
 
@@ -963,53 +977,47 @@
         currentLang = i18n[lang] ? lang : "en";
         localStorage.setItem("elkeihel_lang", currentLang);
         document.documentElement.lang = currentLang;
-        document.querySelectorAll(".lang-btn").forEach(function (b) {
+        document.querySelectorAll("[data-lang]").forEach(function (b) {
           b.classList.toggle("active", b.dataset.lang === currentLang);
         });
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
           const key = el.getAttribute("data-i18n");
           if (i18n[currentLang][key] !== undefined) {
-            if (key === "hero_lead") {
-              el.innerHTML = i18n[currentLang][key];
-            } else {
-              el.textContent = i18n[currentLang][key];
-            }
+            el.textContent = i18n[currentLang][key];
           }
         });
       }
-
-      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      document.querySelectorAll("[data-lang]").forEach(function (btn) {
         btn.addEventListener("click", function () { applyLang(btn.dataset.lang); });
       });
       applyLang(currentLang);
 
-      // Copy email feedback
+      // Theme toggle (defaults to Bright Light)
+      const themeBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      function setTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeIcon.innerHTML = theme === "dark" ? "&#9728;" : "&#9790;";
+      }
+      setTheme("light");
+      themeBtn.addEventListener("click", function () {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        setTheme(next);
+      });
+
+      // Copy email
       document.querySelectorAll(".copy-email-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const email = btn.dataset.email;
           const span = btn.querySelector("span");
-          const origKey = span.getAttribute("data-i18n");
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(email).catch(function () {});
-          }
+          const key = span.getAttribute("data-i18n");
+          if (navigator.clipboard) navigator.clipboard.writeText(email).catch(function () {});
           span.textContent = i18n[currentLang].copied + " (" + email + ")";
-          setTimeout(function () {
-            span.textContent = i18n[currentLang][origKey];
-          }, 2200);
+          setTimeout(function () { span.textContent = i18n[currentLang][key]; }, 2200);
         });
       });
 
-      // Blueprint Dark/Light toggle
-      const topoImg = document.getElementById("topoImg");
-      const modalImg = document.getElementById("modalImg");
-      const bpBtn = document.getElementById("blueprintToggle");
-      bpBtn.addEventListener("click", function () {
-        const isBp = topoImg.classList.toggle("blueprint");
-        modalImg.classList.toggle("blueprint", isBp);
-        bpBtn.classList.toggle("active", isBp);
-      });
-
-      // Lightbox modal
+      // Modal
       const modal = document.getElementById("imgModal");
       document.getElementById("diagramTrigger").addEventListener("click", function () { modal.classList.add("open"); });
       document.getElementById("zoomBtn").addEventListener("click", function () { modal.classList.add("open"); });
